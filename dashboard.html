@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Analysis Dashboard</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+        .graph {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Data Analysis Dashboard</h1>
+    <div class="container">
+        <h2>Cleaned Data (First 20 Rows)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>NoX</th>
+                    <th>SoX</th>
+                    <th>CO</th>
+                    <th>O3</th>
+                    <th>pm2.5</th>
+                    <th>pm10</th>
+                    <th>temp</th>
+                    <th>humidity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <script>
+                    fetch('cleaned_data.csv')
+                        .then(response => response.text())
+                        .then(data => {
+                            const rows = data.split('\n').slice(1, 21);
+                            const tableBody = document.querySelector('tbody');
+                            rows.forEach(row => {
+                                const columns = row.split(',');
+                                const tr = document.createElement('tr');
+                                columns.forEach(col => {
+                                    const td = document.createElement('td');
+                                    td.textContent = col;
+                                    tr.appendChild(td);
+                                });
+                                tableBody.appendChild(tr);
+                            });
+                        });
+                </script>
+            </tbody>
+        </table>
+
+        <h2>Visualizations</h2>
+        <h2>Time Series Plots</h2>
+        <img src="graphs/NoX_timeseries.png" alt="NoX Time Series" class="graph">
+        <img src="graphs/SoX_timeseries.png" alt="SoX Time Series" class="graph">
+        <img src="graphs/CO_timeseries.png" alt="CO Time Series" class="graph">
+        <img src="graphs/O3_timeseries.png" alt="O3 Time Series" class="graph">
+        <img src="graphs/pm2.5_timeseries.png" alt="pm2.5 Time Series" class="graph">
+        <img src="graphs/pm10_timeseries.png" alt="pm10 Time Series" class="graph">
+        <img src="graphs/temp_timeseries.png" alt="Temperature Time Series" class="graph">
+        <img src="graphs/humidity_timeseries.png" alt="Humidity Time Series" class="graph">
+    </div>
+</body>
+</html>
